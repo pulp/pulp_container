@@ -64,7 +64,10 @@ class Registry(Handler):
         full_headers["Docker-Content-Digest"] = headers["Docker-Content-Digest"]
         full_headers["Docker-Distribution-API-Version"] = "registry/2.0"
 
-        if domain.storage_class == "pulpcore.app.models.storage.FileSystem":
+        if (
+            getattr(domain, "storage_backend", None) == "filesystem"
+            or domain.storage_class == "pulpcore.app.models.storage.FileSystem"
+        ):
             file = artifact.file
             path = os.path.join(domain.get_storage().location, file.name)
             if not os.path.exists(path):
