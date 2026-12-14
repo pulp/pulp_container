@@ -1134,14 +1134,20 @@ class RedirectsMixin:
         """
         super().__init__(*args, **kwargs)
         domain = get_domain()
-        if (
-            domain.storage_class == "pulpcore.app.models.storage.FileSystem"
-            or not domain.redirect_to_object_storage
-        ):
+        backend = getattr(domain, "storage_backend", None)
+        if backend is None:
+            # Older pulpcore releases expose only the storage class path.
+            backend = {
+                "pulpcore.app.models.storage.FileSystem": "filesystem",
+                "storages.backends.s3boto3.S3Boto3Storage": "s3",
+                "storages.backends.s3.S3Storage": "s3",
+                "storages.backends.azure_storage.AzureStorage": "azure",
+            }.get(domain.storage_class)
+        if backend == "filesystem" or not domain.redirect_to_object_storage:
             self.redirects_class = FileStorageRedirects
-        elif domain.storage_class == "storages.backends.s3boto3.S3Boto3Storage":
+        elif backend == "s3":
             self.redirects_class = S3StorageRedirects
-        elif domain.storage_class == "storages.backends.azure_storage.AzureStorage":
+        elif backend == "azure":
             self.redirects_class = AzureStorageRedirects
         else:
             raise NotImplementedError()
