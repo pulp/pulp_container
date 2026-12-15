@@ -8,6 +8,14 @@
 
 [//]: # (towncrier release notes start)
 
+## 2.29.4 (2026-12-15) {: #2.29.4 }
+
+#### Bugfixes {: #2.29.4-bugfix }
+
+- Fix registry requests with Pulp's vendored S3 and Azure storage backends.
+
+---
+
 ## 2.29.3 (2026-10-28) {: #2.29.3 }
 
 #### Bugfixes {: #2.29.3-bugfix }
