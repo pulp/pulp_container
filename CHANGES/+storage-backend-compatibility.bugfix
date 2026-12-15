@@ -1,0 +1,1 @@
+Fix registry requests with Pulp's vendored S3 and Azure storage backends.
