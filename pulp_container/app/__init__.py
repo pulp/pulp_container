@@ -24,7 +24,7 @@ class PulpContainerPluginAppConfig(PulpPluginAppConfig):
 
     name = "pulp_container.app"
     label = "container"
-    version = "2.30.2"
+    version = "2.30.3.dev"
     python_package_name = "pulp-container"
     domain_compatible = True
 
