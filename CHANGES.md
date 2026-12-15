@@ -8,6 +8,12 @@
 
 [//]: # (towncrier release notes start)
 
+## 2.27.16 (2026-12-15) {: #2.27.16 }
+
+No significant changes.
+
+---
+
 ## 2.27.15 (2026-10-28) {: #2.27.15 }
 
 #### Bugfixes {: #2.27.15-bugfix }
