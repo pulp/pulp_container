@@ -8,6 +8,14 @@
 
 [//]: # (towncrier release notes start)
 
+## 2.30.2 (2026-12-15) {: #2.30.2 }
+
+#### Bugfixes {: #2.30.2-bugfix }
+
+- Fix registry requests with Pulp's vendored S3 and Azure storage backends.
+
+---
+
 ## 2.30.1 (2026-10-28) {: #2.30.1 }
 
 #### Bugfixes {: #2.30.1-bugfix }
@@ -32,6 +40,14 @@
 - Prevent container distributions from overlapping other distribution base paths. Pull-through distributions **NEED** to be fixed before upgrading pulpcore; run `pulpcore-manager container-repair-pull-through-distributions` to repair existing distributions.
   [#2494](https://github.com/pulp/pulp_container/issues/2494)
 - Fixed global auth token leakage. CVE-2026-103868
+
+---
+
+## 2.29.4 (2026-12-15) {: #2.29.4 }
+
+#### Bugfixes {: #2.29.4-bugfix }
+
+- Fix registry requests with Pulp's vendored S3 and Azure storage backends.
 
 ---
 
@@ -153,6 +169,12 @@
 #### Deprecations and Removals {: #2.28.0-removal }
 
 - Renamed `include_tags` and `exclude_tags` to `includes` and `excludes` on the remote.
+
+---
+
+## 2.27.16 (2026-12-15) {: #2.27.16 }
+
+No significant changes.
 
 ---
 
@@ -308,6 +330,12 @@ No significant changes.
 
 #### Misc {: #2.27.0-misc }
 
+
+---
+
+## 2.26.21 (2026-12-15) {: #2.26.21 }
+
+No significant changes.
 
 ---
 
@@ -550,6 +578,12 @@ No significant changes.
 
 ---
 
+## 2.24.17 (2026-12-15) {: #2.24.17 }
+
+No significant changes.
+
+---
+
 ## 2.24.16 (2026-10-28) {: #2.24.16 }
 
 #### Bugfixes {: #2.24.16-bugfix }
@@ -717,6 +751,12 @@ No significant changes.
 #### Misc {: #2.23.0-misc }
 
 - [#1910](https://github.com/pulp/pulp_container/issues/1910)
+
+---
+
+## 2.22.15 (2026-12-15) {: #2.22.15 }
+
+No significant changes.
 
 ---
 
